@@ -123,8 +123,7 @@ Coba tanpa Discord, langsung dari terminal:
 
 ```bash
 python3 cek_dulu.py "Selamat Anda menang hadiah BRI, klaim di bri-hadiah.example dan masukkan PIN OTP"
-python3 -m unittest discover -v   # 79 tes, jaringan dimock, tanpa kunci
-python3 ukur_waktu.py    # ukur balasan pertama + hasil akhir (mock API)
+python3 -m unittest discover -v   # 97 tes, jaringan dimock, tanpa kunci
 ```
 
 Waktu terukur lokal (mesin aktif, API dimock, 26 Des 2026):
@@ -145,15 +144,14 @@ dasar + "tidak lengkap").
 - Umur domain via RDAP tidak selalu tersedia untuk semua akhiran domain.
 - Penjaga SSRF memvalidasi DNS sebelum koneksi; celah DNS-rebinding
   (resolve ulang saat koneksi) belum tertutup penuh.
-- Belum teruji live di Discord/Sprite: butuh aplikasi Discord, public key,
-  dan URL publik dari user. Waktu bangun Sprite dari tidur **belum
-  diukur** — docs Fly.io menyebut wake 100–500 ms (warm) / 1–2 dtk
-  (cold), tapi itu angka vendor, bukan hasil ukur kita; dan ada laporan
-  komunitas (Okt 2026) bahwa POST ke Sprite yang sedang pause tidak
-  membangunkannya. Ini wajib dites live sebelum demo: tidurkan Sprite,
-  jalankan `/cek`, ukur balasan pertamanya. Kalau POST tidak
-  membangunkan, Discord akan timeout (batas 3 detik) dan rencana
-  cadangannya harus dipikirkan (mis. endpoint perantara).
+- Sudah live di Discord + Fly.io Sprite dan dites ujung ke ujung
+  (27–29 Des 2026): link resmi hijau 0, resmi+OTP BAHAYA, hadiah palsu
+  BAHAYA 100, PayPal palsu DANGER, meme vonis dan balasan privat
+  terbukti muncul. Yang **belum terukur**: waktu bangun Sprite dari
+  tidur — docs Fly.io menyebut wake 100–500 ms (warm) / 1–2 dtk
+  (cold), tapi itu angka vendor, bukan hasil ukur kita. QC AI gratis
+  kadang timeout 10 detik; vonis aturan dasar tetap keluar dan
+  ditandai "pengecekan tidak lengkap".
 
 ---
 
