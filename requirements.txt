@@ -1,0 +1,2 @@
+# Tanpa dependensi: hanya pustaka standar Python 3.11+.
+# (Dulu discord.py untuk gateway; sekarang Interactions Endpoint HTTP.)
