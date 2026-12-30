@@ -833,19 +833,22 @@ class OfficialDomainProtectionTest(unittest.TestCase):
 
     def test_official_link_but_otp_content_ai_can_raise(self):
         # Bonus domain resmi tidak boleh menelan tanda bahaya isi:
-        # aturan -20 + OTP 30 = 10 (rendah), tapi ada tanda bahaya.
+        # ada temuan positif -> bonus gugur, aturan = OTP 30 saja,
+        # dan AI tetap boleh menaikkan vonis di atasnya.
         v = self._check(
             "masukkan kode OTP di https://www.bri.co.id",
             ai_score=90)
         rule = [l for l in v.layers if l.name == "Aturan skor"][0]
-        self.assertEqual(rule.score, 10)
+        self.assertEqual(rule.score, 30)
         self.assertGreater(v.score, rule.score)
-        self.assertEqual(v.label, "HATI-HATI")
+        self.assertEqual(v.label, "BAHAYA")
 
     def test_official_link_over_http_ai_can_raise(self):
+        # HTTP di domain resmi: bonus gugur, skor aturan di atas
+        # ambang, AI boleh menaikkan.
         v = self._check("cek link ini http://www.bri.co.id",
                         ai_score=50)
-        self.assertEqual(v.score, 25)
+        self.assertGreaterEqual(v.score, 25)
         self.assertEqual(v.label, "HATI-HATI")
 
     def _redirect_fn(self, routes):

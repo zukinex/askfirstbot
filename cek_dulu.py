@@ -989,6 +989,12 @@ def rule_layer(text: str, urls: list[str], use_rdap: bool = True) -> tuple[int, 
     findings.extend(check_content_rules(text))
     if use_rdap and urls:
         findings.extend(check_domain_age(urls))
+    # Bonus domain resmi (-20) tidak boleh menenggelamkan tanda
+    # bahaya isi pesan: domain resmi + minta OTP harus tetap
+    # HATI-HATI/BAHAYA, bukan hijau. Bonus hanya berlaku bila
+    # tidak ada temuan berpoin positif sama sekali.
+    if any(f.points > 0 for f in findings):
+        findings = [f for f in findings if f.points >= 0]
     score = max(0, min(100, sum(f.points for f in findings)))
     return score, findings
 
