@@ -125,6 +125,17 @@ BRANDS: dict[str, list[str]] = {
     "imigrasi": ["imigrasi.go.id"],
     "polri": ["polri.go.id"],
     "kpk": ["kpk.go.id"],
+    "bmkg": ["bmkg.go.id"],
+    "kemendikbud": ["kemendikdasmen.go.id", "kemdiktisaintek.go.id"],
+    "kemensos": ["kemensos.go.id"],
+    "kemnaker": ["kemnaker.go.id"],
+    "kemenkopukm": ["kemenkop.go.id", "kemenkopukm.go.id"],
+    "kominfo": ["komdigi.go.id", "kominfo.go.id"],
+    "bkn": ["bkn.go.id"],
+    "bssn": ["bssn.go.id"],
+    "pupr": ["pu.go.id"],
+    "kemenhub": ["dephub.go.id"],
+    "kemenag": ["kemenag.go.id"],
     "chase": ["chase.com"],
     "bankofamerica": ["bankofamerica.com"],
     "wellsfargo": ["wellsfargo.com"],
@@ -562,6 +573,12 @@ def registrable_domain(host: str) -> str:
 
 
 def is_official(host: str) -> bool:
+    # .go.id/.mil.id hanya bisa didaftarkan instansi pemerintah/TNI
+    # Indonesia (verifikasi dokumen), jadi domainnya sendiri resmi
+    # walau belum ada di daftar brand. Isi pesan tetap dinilai:
+    # domain resmi + minta OTP tetap BAHAYA.
+    if host.endswith(".go.id") or host.endswith(".mil.id"):
+        return True
     return any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
 
 
